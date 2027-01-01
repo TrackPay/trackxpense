@@ -1,0 +1,36 @@
+---
+import { legal, render } from '../lib/legal';
+// Approved wording for the home page. Google checks it when it verifies sign-in, so it is rendered as written.
+const source = legal('home-page').source.split(/^---$/m)[1].trim();
+const about = render(source).html;
+const stays = ['Payments, accounts and balances', 'Budgets, goals, notes and tags', 'Your bank’s text messages', 'Your chats with Artha'];
+const reaches = [['You sign in with Google', 'your name and email address'], ['You share a split group', 'its members, shared expenses and paybacks'], ['Artha can’t work out a question on the phone', 'the question, and only after asking you'], ['You scan a file with cloud scanning', 'that file, removed within 24 hours'], ['You turn on email forwarding', 'the bank emails you forward, deleted once read']];
+---
+<section id="privacy">
+  <div class="wrap">
+    <h2>Your bank texts are read on your phone. They never leave&nbsp;it.</h2>
+    <div class="cols">
+      <div><h3>Kept on your phone</h3><ul class="stays">{stays.map((s) => <li>{s}</li>)}</ul><p class="never">No ads. Your data is not sold. You don’t need an account to track your spending.</p></div>
+      <div><h3>What reaches our server, and when</h3><dl>{reaches.map(([when, what]) => <div><dt>{when}</dt><dd>{what}</dd></div>)}</dl></div>
+    </div>
+    <div class="about" id="about" set:html={about} />
+  </div>
+</section>
+<style>
+  section { margin-top: var(--gap); padding: var(--gap) 0; background: #fff; }
+  section > .wrap > h2 { max-width: 15em; }
+  .cols { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 48px clamp(32px, 7vw, 112px); margin-top: clamp(40px, 5vw, 76px); }
+  h3 { padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+  .stays li, dl div { padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .stays li { font-weight: 700; }
+  dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; } dt { font-weight: 700; } dd { color: var(--soft); }
+  .never { margin-top: 20px; color: var(--soft); }
+  .about { margin-top: var(--gap); padding: clamp(28px, 5vw, 72px); border-radius: 36px; background: var(--page); }
+  .about :global(h2) { font-size: clamp(1.75rem, 3vw, 2.625rem); }
+  .about :global(p), .about :global(ul) { margin-top: 18px; max-width: 46em; color: #3d4352; }
+  .about :global(p:first-of-type) { font-size: 1.25rem; line-height: 1.4; color: var(--ink); } .about :global(strong) { font-weight: 700; }
+  .about :global(ul) { list-style: disc; padding-left: 1.3em; display: grid; gap: 8px; }
+  .about :global(li::marker) { color: var(--blue); }
+  .about :global(a) { color: var(--blue); font-weight: 700; text-underline-offset: 4px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr); } dl div { grid-template-columns: 1fr; } }
+</style>

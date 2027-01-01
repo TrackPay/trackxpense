@@ -1,0 +1,67 @@
+---
+const people = [['you', 'You'], ['kabir', 'Kabir'], ['neel', 'Neel']];
+const items = [
+  { name: '2 × Chicken Boneless Biryani', price: 82495, had: ['you', 'kabir'] },
+  { name: 'Paneer 65', price: 30671, had: ['you', 'kabir', 'neel'] },
+  { name: '2 × Butter Naan', price: 11634, had: ['you', 'neel'] },
+];
+const money = (p: number) => '₹' + (p / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 });
+---
+<section id="splits" class="wrap">
+  <div class="text">
+    <h2>Who had the biryani? Sorted.</h2>
+    <p class="lead">You ordered for the flat, and now everyone owes you. Give TrackXpense a screenshot of the bill or its invoice PDF. It’s read on your phone, and each item goes to whoever ate it.</p>
+    <p class="lead">Link it to the bank payment, and only your share counts as your spending.</p>
+    <p class="try">Try it: tap the names on the bill.</p>
+  </div>
+  <div class="bill">
+    <div class="top"><div><h3>Meghana Foods</h3><p>Flat 402, paid by you</p></div><p class="sum num">₹1,248</p></div>
+    <ul class="items">
+      {items.map((it) => (
+        <li data-price={it.price}>
+          <p><span>{it.name}</span> <span class="num">{money(it.price)}</span></p>
+          <div role="group" aria-label={`Who had ${it.name}`}>
+            {people.map(([id, name]) => <button type="button" data-who={id} aria-pressed={it.had.includes(id) ? 'true' : 'false'}>{name}</button>)}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <dl class="num" aria-live="polite">
+      <div class="main"><dt>Your spending</dt><dd data-total="you">₹572.89</dd></div>
+      <div><dt>Kabir owes you</dt><dd data-total="kabir">₹514.71</dd></div>
+      <div><dt>Neel owes you</dt><dd data-total="neel">₹160.40</dd></div>
+      <div class="all"><dt>Others owe you</dt><dd data-total="others">₹675.11</dd></div>
+    </dl>
+    <p class="note">Delivery, taxes and discounts are already shared out across the items.</p>
+  </div>
+  <div class="ways">
+    <h3>Five ways to split</h3>
+    <p>Equally, by exact amounts, by percentages, by shares, or item by item like this one. Friends join with a link or QR code, and you can remind them with a message that carries your UPI ID.</p>
+  </div>
+</section>
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); grid-template-rows: auto 1fr; gap: 48px clamp(32px, 7vw, 112px); padding-top: var(--gap); }
+  .lead { margin-top: 22px; max-width: 30em; }
+  .lead + .lead { margin-top: 14px; }
+  .try { margin-top: 26px; font-weight: 700; }
+  .ways { align-self: end; max-width: 31em; padding-top: 22px; border-top: 1px solid #c8cedb; }
+  .ways p { margin-top: 8px; color: var(--soft); }
+  .bill { grid-column: 2; grid-row: 1 / 3; align-self: start; border-radius: 32px; background: #fff; overflow: hidden; box-shadow: 0 40px 80px -48px rgb(5 14 46 / 0.45); }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: clamp(26px, 3vw, 36px) clamp(20px, 2.6vw, 32px) 26px; color: #fff; background: linear-gradient(180deg, #0a2416, #0f3320 45%, #2b6a4a); }
+  .top h3 { font-size: 1.5rem; } .top p { color: #d5eadf; } .top .sum { color: #fff; font-size: 2rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+  .items { padding: 6px clamp(20px, 2.6vw, 32px) 0; }
+  li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  li p { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; }
+  li div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1.5px solid #cdd3e0; background: #fff; color: var(--soft); font-weight: 700; font-size: 0.9375rem; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+  button:hover { border-color: #8e99b3; }
+  button[aria-pressed='true'] { background: #e6edff; border-color: #2b57c4; color: #173a9c; }
+  button:focus-visible { border-radius: 99px; outline-offset: 2px; }
+  dl { padding: 22px clamp(20px, 2.6vw, 32px) 0; }
+  dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; color: var(--soft); }
+  dd { font-weight: 700; color: var(--owed); }
+  .main { color: var(--ink); padding-bottom: 12px; } .main dt { font-weight: 700; } .main dd { color: var(--ink); font-size: 1.75rem; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+  .all { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 700; }
+  .note { padding: 14px clamp(20px, 2.6vw, 32px) 28px; font-size: 0.875rem; color: var(--soft); }
+  @media (max-width: 960px) { section { display: flex; flex-direction: column; gap: 36px; } .bill { align-self: stretch; } .ways { align-self: auto; } }
+</style>

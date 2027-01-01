@@ -1,0 +1,59 @@
+---
+import { cta } from '../lib/site';
+interface Props { overHero: boolean }
+const { overHero } = Astro.props;
+const links = [['/#insights', 'Insights'], ['/#splits', 'Splits'], ['/#artha', 'Artha'], ['/#privacy', 'Privacy'], ['/#questions', 'Questions']];
+---
+<header class:list={['head', overHero && 'is-over']}>
+  <div class="bar">
+    <a class="logo" href="/" aria-label="TrackXpense home">
+      <img class="light" src="/brand/wordmark-light.webp" width="420" height="120" alt="" />
+      <img class="dark" src="/brand/wordmark-dark.webp" width="420" height="120" alt="" />
+    </a>
+    <nav aria-label="Main"><ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
+    <a class="go" href={cta.href}>{cta.label}</a>
+    <details class="menu">
+      <summary aria-label="Menu"><i></i><i></i></summary>
+      <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </details>
+  </div>
+</header>
+<script>
+  // the phone menu closes once you pick something, tap outside it or press Escape
+  const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+  document.addEventListener('click', (e) => { const t = e.target as Element; if (menu.open && (!menu.contains(t) || t.closest('a'))) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); } });
+  const head = document.querySelector<HTMLElement>('.head.is-over');
+  const hero = document.querySelector('.story');
+  if (head && hero) {
+    const check = () => head.classList.toggle('is-over', hero.getBoundingClientRect().bottom > 70);
+    addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+  }
+</script>
+<style>
+  .head { position: fixed; inset: 0 0 auto; z-index: 20; color: var(--ink); background: var(--page); border-bottom: 1px solid var(--line); transition: background 0.25s, border-color 0.25s, color 0.25s; }
+  .bar { width: min(100% - 2 * clamp(20px, 4.4vw, 72px), 1560px); margin-inline: auto; height: 72px; display: flex; align-items: center; gap: 24px; }
+  .logo { display: grid; margin-right: auto; }
+  .logo img { grid-area: 1 / 1; height: 34px; width: auto; transition: opacity 0.25s; }
+  .logo .dark { opacity: 0; }
+  ul { display: flex; gap: 4px; }
+  nav a { display: block; padding: 10px 14px; border-radius: 99px; text-decoration: none; font-weight: 700; font-size: 0.9375rem; transition: background 0.18s; }
+  nav a:hover { background: rgb(17 19 24 / 0.07); }
+  .go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.9375rem; text-decoration: none; white-space: nowrap; transition: background 0.25s, color 0.25s; }
+  .go:hover { background: #2a2f3b; }
+  .is-over .bar { translate: 0 calc(var(--frame, 0) * clamp(6px, 1.2vw, 18px)); }
+  .is-over { background: transparent; border-color: transparent; color: #fff; }
+  .is-over .logo .dark { opacity: 1; }
+  .is-over .logo .light { opacity: 0; }
+  .is-over nav a:hover { background: rgb(255 255 255 / 0.14); }
+  .is-over .go { background: #fff; color: var(--ink); }
+  .menu { display: none; position: relative; margin-right: -8px; }
+  summary { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary i { width: 22px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform 0.2s; }
+  [open] summary i:first-child { transform: translateY(4.75px) rotate(45deg); } [open] summary i:last-child { transform: translateY(-4.75px) rotate(-45deg); }
+  .menu ul { position: absolute; right: 8px; top: 54px; display: block; width: 220px; padding: 10px; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px -16px rgb(5 14 46 / 0.5); }
+  .menu a { display: block; padding: 13px 16px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+  .menu a:hover { background: var(--page); }
+  @media (max-width: 860px) { nav { display: none; } .menu { display: block; } .bar { height: 64px; gap: 10px; } .logo img { height: 30px; } .go { padding: 0 16px; } }
+</style>

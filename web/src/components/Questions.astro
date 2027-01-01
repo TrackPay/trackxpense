@@ -1,0 +1,26 @@
+---
+import { site } from '../lib/site';
+const faq = [
+  ['When can I get it?', site.playStoreUrl ? `TrackXpense is on <a href="${site.playStoreUrl}">Google Play</a> for Android.` : `TrackXpense is being prepared for Android and isn’t on the stores yet. Write to <a href="mailto:${site.supportEmail}">${site.supportEmail}</a> and we’ll tell you when it’s out.`],
+  ['Do I need an account?', 'No. You can track your spending without one. Signing in with Google is only for splits, Artha’s server help and cloud features.'],
+  ['Can TrackXpense move my money?', 'No. It isn’t a bank or a payment service, and it never holds or moves money. If you pay someone through a QR code, your own UPI app makes the payment.'],
+  ['What if I don’t want it to read my texts?', 'Say no and it still works. You can type payments, paste a bank message, scan a UPI QR, or import a CSV file or statement. If you said yes, you can stop it at any time in Settings.'],
+  ['Can it get a payment wrong?', 'Yes. It can miss a payment, count one twice or read one wrongly. Anything it isn’t sure about waits in Review for you. Your bank’s records are the true ones.'],
+  ['How do I delete everything?', 'In the app, go to Settings, then Delete account or data. You can also write to us. <a href="/delete-account.html">Delete your account</a> explains what is removed and what the law makes us keep.'],
+];
+---
+<section id="questions" class="wrap">
+  <h2>Questions</h2>
+  <div>{faq.map(([q, a]) => <details><summary>{q}</summary><p set:html={a} /></details>)}</div>
+</section>
+<style>
+  section { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 32px clamp(32px, 7vw, 120px); padding-block: var(--gap); }
+  details { border-bottom: 1px solid #c8cedb; } details:first-child { border-top: 1px solid #c8cedb; }
+  summary { position: relative; padding: 24px 48px 24px 0; font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.015em; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before, summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 16px; height: 2px; background: currentColor; }
+  summary::after { transform: rotate(90deg); } details[open] summary::after { display: none; }
+  summary:hover, details[open] summary { color: var(--blue); }
+  p { margin: -6px 48px 26px 0; color: var(--soft); max-width: 42em; } p :global(a) { color: var(--blue); text-underline-offset: 3px; }
+  @media (max-width: 800px) { section { grid-template-columns: 1fr; } }
+</style>

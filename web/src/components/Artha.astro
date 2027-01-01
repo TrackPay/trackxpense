@@ -1,0 +1,47 @@
+---
+const chats = [
+  { q: 'Can I afford a ₹40,000 trip next month?', lead: 'Yes, ₹40,000 looks affordable.', rows: [['Money held', '₹2,14,611'], ['Card dues and bills still due', '₹59,800'], ['Left after it', '₹1,14,811'], ['A usual month’s spending', '₹69,778']], end: 'Based on the accounts on this phone, which are approximate.' },
+  { q: 'Where did my money go this month?', lead: 'You spent ₹80,973 this month. The most went to:', rows: [['Rent', '₹24,000'], ['Food & Dining', '₹12,157'], ['Travel', '₹10,680'], ['Bills & Utilities', '₹8,691'], ['Groceries', '₹7,809']] },
+  { q: 'I paid 250 for auto', lead: 'Here is what I have prepared. Tap to confirm.', rows: [['Auto', '₹250'], ['Date', '30 Dec 2026']], end: 'It was read on your phone and not sent anywhere.' },
+];
+---
+<section id="artha" class="artha wrap">
+  <div>
+    <h2>Just ask.</h2>
+    <p class="lead">Artha is the assistant inside TrackXpense. Ask in plain English or Hinglish, and it answers from your own records with the working shown.</p>
+    <div class="asks" role="tablist" aria-label="Sample questions" aria-orientation="vertical">
+      {chats.map((c, i) => <button role="tab" type="button" id={`ask-${i}`} aria-controls={`answer-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0}>{c.q}</button>)}
+    </div>
+    <p class="fine">Artha is an AI assistant. It can be wrong, and it doesn’t give financial advice.</p>
+  </div>
+  <div class="chat">
+    {chats.map((c, i) => (
+      <div role="tabpanel" id={`answer-${i}`} aria-labelledby={`ask-${i}`} hidden={i > 0}>
+        <p class="me">{c.q}</p>
+        <div class="it">
+          <p><strong>{c.lead}</strong></p>
+          <dl class="num">{c.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {c.end && <p class="end">{c.end}</p>}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px clamp(32px, 7vw, 112px); align-items: center; padding-top: var(--gap); }
+  h2 { font-size: clamp(3.25rem, 8.4vw, 8rem); line-height: 0.95; letter-spacing: -0.05em; }
+  .lead { margin-top: 24px; max-width: 28em; }
+  .asks { display: grid; margin-top: 30px; border-top: 1px solid #c8cedb; }
+  .asks button { min-height: 58px; padding: 14px 4px; border: 0; border-bottom: 1px solid #c8cedb; background: none; text-align: left; font-weight: 700; color: var(--soft); cursor: pointer; transition: color 0.15s, padding 0.25s; }
+  .asks button:hover { color: var(--ink); }
+  .asks button[aria-selected='true'] { color: var(--blue); padding-left: 16px; box-shadow: inset 4px 0 0 var(--blue); }
+  .fine { margin-top: 20px; font-size: 0.875rem; color: var(--soft); }
+  .chat { min-height: 480px; display: grid; align-content: center; padding: clamp(18px, 3vw, 44px); border-radius: 36px; background: linear-gradient(180deg, #d5dff5, #e6ebf6); }
+  .me { width: fit-content; max-width: 84%; margin-left: auto; padding: 14px 20px; border-radius: 22px 22px 6px 22px; background: var(--ink); color: #fff; }
+  .it { max-width: 94%; margin-top: 14px; padding: 22px 24px; border-radius: 22px 22px 22px 6px; background: #fff; }
+  .it strong { font-weight: 700; font-size: 1.125rem; }
+  dl { margin-top: 12px; } dl div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 1px solid #e7eaf1; } dl div:last-child { border: 0; }
+  dt { color: var(--soft); } dd { font-weight: 700; }
+  .end { margin-top: 8px; font-size: 0.9375rem; color: var(--soft); }
+  @media (max-width: 860px) { section { grid-template-columns: minmax(0, 1fr); gap: 36px; } .chat { min-height: 420px; } }
+</style>

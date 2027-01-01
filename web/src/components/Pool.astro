@@ -1,0 +1,39 @@
+---
+const spent = [['Villa in Anjuna', 21000], ['Beach shack dinner', 6250], ['Scooter rentals', 4800], ['Sunset cruise', 5500]] as const;
+const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
+const settle = [['Ananya', 3636], ['Dev', 2486], ['Aarav', 2326], ['Kabir', 616]] as const;
+---
+<section class="pool">
+  <div class="panel">
+    <div class="head">
+      <h2><span>One trip.</span> <span>One pool.</span> <span>Zero awkward maths.</span></h2>
+      <p>Five friends put ₹10,000 each into one pot before Goa. TrackXpense keeps the record. The money stays with the friends who hold it, up to three of them.</p>
+    </div>
+    <div class="left"><p>Left in the pool</p><p class="num amount" data-pool-left>₹12,450</p></div>
+    <div class="bar" aria-hidden="true">
+      {spent.map(([, n]) => <i style={`--w:${(n / 50000) * 100}%`} data-amount={n}></i>)}
+    </div>
+    <ol>{spent.map(([name, n]) => <li><span>{name}</span><b class="num">{inr(n)}</b></li>)}</ol>
+    <div class="end">
+      <p>Riya ends up holding ₹9,700. Closing the pool takes her four payments:</p>
+      <ul>{settle.map(([n, a]) => <li>{n} <b class="num">{inr(a)}</b></li>)}</ul>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding: var(--gap) clamp(10px, 1.7vw, 24px) 0; }
+  .panel { border-radius: 40px; color: #fff; background: linear-gradient(180deg, #06213d, #0a3d6b 50%, #1c6ea6); padding: clamp(36px, 6vw, 96px) max(clamp(20px, 3.4vw, 56px), (100% - 1240px) / 2) clamp(36px, 5vw, 80px); }
+  .head { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 64px; align-items: end; }
+  .head p { color: #d5e8f8; max-width: 30em; }
+  .left { margin-top: clamp(48px, 7vw, 104px); }
+  .left p:first-child { color: #d5e8f8; font-weight: 700; }
+  .amount { font-size: clamp(3.75rem, 13.5vw, 12.5rem); line-height: 0.95; font-weight: 800; letter-spacing: -0.055em; }
+  .bar { display: flex; height: clamp(36px, 4.4vw, 60px); margin-top: 32px; border-radius: 18px; background: #fff; overflow: hidden; }
+  /* spent parts eat into the bar from the left, in the order of the list below it; white is what is left */
+  .bar i { width: calc(var(--w) * var(--on, 1)); background: #12507f; border-right: 2px solid #0a3d6b; }
+  ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 24px; margin-top: 22px; }
+  ol li { display: grid; align-content: space-between; gap: 2px; color: #d5e8f8; } ol b { color: #fff; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; margin-top: clamp(40px, 5vw, 72px); padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.28); }
+  .end p { max-width: 25em; } .end ul { display: flex; flex-wrap: wrap; gap: 8px 28px; } .end li { color: #e2effa; } .end b { color: #fff; margin-left: 4px; }
+  @media (max-width: 800px) { .panel { border-radius: 32px; } .head { grid-template-columns: 1fr; } h2 span { display: block; } ol { grid-template-columns: 1fr 1fr; gap: 18px; } }
+</style>

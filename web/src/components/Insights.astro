@@ -1,0 +1,57 @@
+---
+import Phone from './Phone.astro';
+import spending from '../assets/screens/30_spending_a.png';
+import cash from '../assets/screens/31_cashflow_a.png';
+import calendar from '../assets/screens/32_calendar_a.png';
+import budgets from '../assets/screens/30_spending_d.png';
+import recurring from '../assets/screens/43_recurring.png';
+import accounts from '../assets/screens/40_accounts_a.png';
+const steps = [
+  { q: 'Where did it all go?', a: 'Every category with its share of the month. Make your own categories, with your own icons and tags.', src: spending, alt: 'Spending screen: ₹80,973 spent in December, with a ring of categories led by Rent, Food & Dining and Travel' },
+  { q: 'How much did I keep?', a: 'Money in, money out and what stayed, month by month. Moving money between your own accounts isn’t counted as spending.', src: cash, alt: 'Cash flow screen: ₹3,38,445 kept over six months, with bars for money in and out' },
+  { q: 'Which days cost the most?', a: 'A calendar with each day’s total on it. Tap a day to see its payments.', src: calendar, alt: 'Calendar screen for December 2026 with the amount spent on each day' },
+  { q: 'Am I inside my limits?', a: 'Set a budget for the whole month or for one category, and get a nudge at 80% and 100% if you want it.', src: budgets, alt: 'Budgets: overall spending at 86% of ₹94,500, and Food & Dining at 101% of ₹12,000' },
+  { q: 'What’s about to be charged?', a: 'Subscriptions and EMIs are found from your payments. A reminder can come the day before.', src: recurring, alt: 'Subscriptions and EMIs screen: ₹6,665 committed each month' },
+  { q: 'What do I have, and what do I owe?', a: 'Every account, card, wallet and cash in one place, with net worth on top and card due dates in sight.', src: accounts, alt: 'Accounts screen: net worth of ₹1,54,810.50, above two credit cards with their amounts due' },
+];
+---
+<section id="insights" class="wrap">
+  <div class="list">
+    {steps.map((s, i) => (
+      <div class:list={['insight', i === 0 && 'is-on']}>
+        <h2>{s.q}</h2>
+        <p class="lead">{s.a}</p>
+        <div class="inline"><Phone src={s.src} alt={s.alt} /></div>
+      </div>
+    ))}
+  </div>
+  <div class="side" aria-hidden="true">
+    <div class="insights-phone">
+      <div class="glass">{steps.map((s, i) => <div data-shot class:list={['shot', i === 0 && 'is-on']}><Phone src={s.src} alt="" sizes="380px" /></div>)}</div>
+    </div>
+  </div>
+</section>
+<style>
+  section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr); gap: 0 clamp(32px, 7vw, 120px); padding-top: calc(var(--gap) * 0.55); }
+  .insight { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; transition: opacity 0.35s; }
+  :global(.js) .insight { opacity: 0.22; }
+  :global(.js) .insight.is-on { opacity: 1; }
+  .insight h2 { font-size: clamp(2.25rem, 5vw, 4.75rem); max-width: 9em; }
+  .insight p { margin-top: 22px; max-width: 27em; }
+  .inline { display: none; }
+  .insights-phone { position: sticky; top: 72px; height: calc(100vh - 72px); display: grid; place-items: center; }
+  .glass { position: relative; width: min(372px, 40.5vh); aspect-ratio: 400 / 868; }
+  .shot { position: absolute; inset: 0; opacity: 0; transform: translateY(26px); transition: opacity 0.35s, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .shot.is-past { transform: translateY(-26px); }
+  .shot.is-on { opacity: 1; transform: none; }
+  @media (max-width: 900px) {
+    section { display: block; padding-top: var(--gap); }
+    .side { display: none; }
+    .insight, :global(.js) .insight { opacity: 1; min-height: 0; display: block; }
+    .insight + .insight { margin-top: 88px; }
+    .insight p { margin-top: 14px; }
+    /* the top two thirds of the screen: what matters, large enough to read */
+    .inline { display: block; margin-top: 28px; height: 108vw; max-height: 560px; padding: 30px 30px 0; overflow: hidden; border-radius: var(--round); background: #dbe1ee; }
+    .inline :global(.phone) { max-width: 330px; margin-inline: auto; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { cta, legalPages, site } from '../lib/site';
+---
+<footer>
+  <div class="wrap">
+    <div class="close">
+      <h2>Your money,<br />on autopilot.</h2>
+      <div>
+        <p>{site.playStoreUrl ? 'TrackXpense is out on Android.' : 'TrackXpense is coming to Android. It isn’t on the stores yet.'}</p>
+        <a class="btn on-dark" href={cta.href}>{cta.label}</a>
+      </div>
+    </div>
+    <div class="base">
+      <a href="/" aria-label="TrackXpense home"><img src="/brand/wordmark-dark.webp" width="420" height="120" alt="" loading="lazy" /></a>
+      <nav aria-label="Legal and support">
+        <ul>
+          {legalPages.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">© 2027 TrackPay{site.legalName && ` (${site.legalName})`}. TrackXpense is a tracker. It is not a bank, a payment service, a lender or a financial adviser. Names of shops, banks and apps appear only as places people pay. Screens show sample data.</p>
+  </div>
+</footer>
+<style>
+  footer { background: var(--midnight); color: #fff; padding: clamp(72px, 10vw, 148px) 0 36px; }
+  .close { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  h2 { font-size: clamp(2.75rem, 8.4vw, 8rem); line-height: 0.96; letter-spacing: -0.045em; }
+  .close div { max-width: 19rem; display: grid; gap: 20px; justify-items: start; color: #dbe5ff; padding-bottom: 0.6em; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; margin-top: clamp(72px, 10vw, 148px); padding-top: 28px; border-top: 1px solid rgb(255 255 255 / 0.24); }
+  .base img { height: 36px; width: auto; }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+  li a { display: inline-block; padding: 8px 0; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+  li a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .fine { margin-top: 24px; max-width: 74em; font-size: 0.875rem; color: #d3dffc; }
+</style>

@@ -1,0 +1,47 @@
+---
+import Base from './Base.astro';
+import { legal, render } from '../lib/legal';
+interface Props { file: string; path: string; description: string }
+const { file, path, description } = Astro.props;
+const { source, draft } = legal(file);
+const [, heading, body] = source.match(/^#\s+(.+?)\n([\s\S]*)$/)!;
+const { html, toc } = render(body);
+---
+<Base title={heading.includes('TrackXpense') ? heading : `${heading}: TrackXpense`} description={description} path={path} noindex={draft}>
+  <div class="band"><div class="wrap">
+    <h1>{heading}</h1>
+    {draft && <p class="draft">Draft. The highlighted blanks must be filled before this page is published.</p>}
+  </div></div>
+  <div class="wrap page">
+    {toc.length > 2 && <nav aria-label="On this page"><ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>}
+    <article set:html={html} />
+  </div>
+</Base>
+<style>
+  .band { background: var(--midnight); color: #fff; padding: clamp(136px, 15vw, 212px) 0 clamp(40px, 5vw, 72px); border-radius: 0 0 36px 36px; }
+  h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 16em; }
+  .draft { display: inline-block; margin-top: 24px; padding: 10px 16px; border-radius: 12px; background: #ffe2a8; color: #3d2600; font-size: 0.9375rem; font-weight: 700; }
+  .page { display: grid; gap: 40px clamp(40px, 7vw, 112px); padding-block: clamp(48px, 7vw, 96px) var(--gap); }
+  @media (min-width: 1000px) { .page:has(nav) { grid-template-columns: 220px minmax(0, 1fr); } nav { position: sticky; top: 104px; align-self: start; } }
+  @media (max-width: 999px) { nav { padding: 20px 22px; border-radius: 20px; background: #fff; } }
+  nav a { display: block; padding: 5px 0; color: var(--soft); text-decoration: none; font-size: 0.9375rem; line-height: 1.35; }
+  nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  article { max-width: 47rem; min-width: 0; }
+  article :global(h2) { margin: 2.2em 0 0.6em; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.15; letter-spacing: -0.025em; }
+  article :global(h3) { margin: 2em 0 0.5em; }
+  article :global(:first-child) { margin-top: 0; }
+  article :global(p), article :global(ul), article :global(ol), article :global(.table) { margin-bottom: 1.1em; }
+  article :global(ul), article :global(ol) { padding-left: 1.3em; }
+  article :global(ul) { list-style: disc; } article :global(ol) { list-style: decimal; }
+  article :global(li) { margin-bottom: 0.45em; padding-left: 0.2em; }
+  article :global(li::marker) { color: var(--blue); }
+  article :global(strong) { font-weight: 700; }
+  article :global(a) { color: var(--blue); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  article :global(code) { font: 500 0.92em ui-monospace, Consolas, monospace; background: #e1e5ee; padding: 0.1em 0.35em; border-radius: 5px; overflow-wrap: anywhere; }
+  article :global(mark) { background: #ffe2a8; color: #3d2600; padding: 0 0.25em; border-radius: 4px; }
+  article :global(.table) { overflow-x: auto; border-radius: 20px; background: #fff; }
+  article :global(table) { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+  article :global(th) { text-align: left; font-weight: 700; }
+  article :global(th), article :global(td) { padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--line); min-width: 9.5rem; }
+  article :global(tr:last-child td) { border-bottom: 0; }
+</style>

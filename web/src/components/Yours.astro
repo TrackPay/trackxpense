@@ -1,0 +1,57 @@
+---
+const colours = [
+  ['Midnight', '#050e2e', '#0d2470', '#2b57c4'], ['Ember', '#3d0703', '#951c0a', '#e2611f'], ['Ocean', '#061b41', '#0e3c89', '#2f78d8'],
+  ['Lagoon', '#03252c', '#075866', '#0f9aae'], ['Royal', '#1a0b3d', '#3d1c8c', '#7448d6'], ['Berry', '#2b0530', '#6d1473', '#b03cb8'],
+  ['Rose', '#350511', '#85102f', '#cf3a5b'], ['Amber', '#2e1502', '#783906', '#c87a14'], ['Forest', '#03231a', '#0a5539', '#1f9466'], ['Graphite', '#0a0f16', '#1e2836', '#4a5970'],
+];
+---
+<section class="yours" style={`--a:${colours[0][1]};--b:${colours[0][2]};--c:${colours[0][3]}`}>
+  <div class="inner">
+    <div class="text">
+      <h2>Put your name on&nbsp;it.</h2>
+      <p>Pick one of ten colours and the whole app follows, in light or dark.</p>
+      <label for="card-name">Your name</label>
+      <input id="card-name" type="text" maxlength="22" placeholder="Aarav Mehta" autocomplete="off" spellcheck="false" />
+      <fieldset>
+        <legend>Colour</legend>
+        {colours.map(([name, a, b, c], i) => (
+          <label class="dot" style={`--s:linear-gradient(135deg, ${a}, ${b} 45%, ${c})`}>
+            <input class="sr" type="radio" name="colour" value={name} data-a={a} data-b={b} data-c={c} checked={i === 0} /><i></i><span>{name}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+    <div class="stage">
+      <div class="card">
+        <img class="ghost" src="/brand/mark-dark.webp" width="512" height="358" alt="" loading="lazy" />
+        <p class="brand"><img src="/brand/mark-dark.webp" width="512" height="358" alt="" loading="lazy" />TrackXpense</p>
+        <p class="name" data-card-name>Aarav Mehta</p>
+        <p class="kind">Personal</p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .yours { padding: var(--gap) clamp(10px, 1.7vw, 24px) 0; }
+  .inner { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px clamp(32px, 6vw, 96px); align-items: center; border-radius: 40px; overflow: hidden; color: #fff; background: linear-gradient(180deg, var(--a), var(--b) 52%, var(--c)); padding: clamp(40px, 6.5vw, 104px) max(clamp(20px, 3.4vw, 56px), (100% - 1240px) / 2); }
+  .text > p { margin-top: 18px; max-width: 25em; color: rgb(255 255 255 / 0.88); }
+  .text > label { display: block; margin: 32px 0 8px; font-weight: 700; }
+  #card-name { width: 100%; max-width: 340px; min-height: 54px; padding: 0 18px; border-radius: 16px; border: 1.5px solid rgb(255 255 255 / 0.55); background: rgb(0 0 0 / 0.22); color: #fff; font-weight: 700; }
+  #card-name::placeholder { color: rgb(255 255 255 / 0.72); }
+  #card-name:focus-visible { border-radius: 16px; outline-color: #fff; outline-offset: 2px; }
+  fieldset { display: grid; grid-template-columns: repeat(5, 64px); gap: 14px 10px; margin: 26px 0 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 10px; font-weight: 700; }
+  .dot { position: relative; display: grid; justify-items: center; gap: 6px; cursor: pointer; font-size: 0.8125rem; }
+  .dot i { width: 54px; height: 36px; border-radius: 11px; background: var(--s); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5); transition: box-shadow 0.15s; }
+  .dot:hover i { box-shadow: 0 0 0 2px #fff; }
+  .dot input:checked + i { box-shadow: 0 0 0 2.5px var(--b), 0 0 0 5px #fff; }
+  .dot input:focus-visible + i { outline: 2px solid #fff; outline-offset: 7px; }
+  .stage { perspective: 1100px; }
+  .card { --rx: 2deg; --ry: -7deg; position: relative; aspect-ratio: 1.586; width: 100%; max-width: 580px; margin-inline: auto; padding: 6.5%; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; background: linear-gradient(118deg, var(--c), var(--b) 62%, var(--a)); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.3), 0 50px 70px -30px rgb(0 0 0 / 0.6); transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.35s ease-out; }
+  .ghost { position: absolute; right: -4%; bottom: -16%; width: 92%; height: auto; opacity: 0.1; filter: grayscale(1) brightness(3); }
+  .brand { position: relative; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: clamp(1.125rem, 2vw, 1.5rem); letter-spacing: -0.02em; }
+  .brand img { height: 1.35em; width: auto; }
+  .name { position: relative; margin-top: auto; font-weight: 800; font-size: clamp(1.5rem, 3.1vw, 2.375rem); line-height: 1.2; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .kind { position: relative; }
+  @media (max-width: 900px) { .inner { grid-template-columns: minmax(0, 1fr); border-radius: 32px; } .stage { order: -1; } .card { border-radius: 22px; } fieldset { grid-template-columns: repeat(5, 1fr); gap: 14px 4px; } .dot { font-size: 0.75rem; } .dot i { width: 46px; } }
+</style>

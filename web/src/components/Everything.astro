@@ -1,0 +1,24 @@
+---
+const groups = [
+  { name: 'Adding payments', items: [['Bank texts', 'Read on your phone, on Android, if you allow it.'], ['Scan a UPI QR', 'Scan and save it as an expense. No money is sent.'], ['Paste a message', 'The form fills itself from a bank message.'], ['Type it', 'With a calculator in the amount box.'], ['Import', 'A CSV file or a bank statement.'], ['Review', 'Anything uncertain waits for your yes, and your answer teaches the app.']] },
+  { name: 'Seeing your money', items: [['Spending', 'Categories, daily average and projected month.'], ['Cash flow', 'In, out and kept, by month.'], ['Calendar', 'Each day’s total at a glance.'], ['Top merchants', 'Who you pay most.'], ['Places', 'Spending grouped by the places you tag.'], ['Search and export', 'Every payment, filtered your way.']] },
+  { name: 'Planning ahead', items: [['Budgets', 'For the month or for a category.'], ['Goals', 'Save towards something, or stay under a limit.'], ['Credit cards', 'Amount due, minimum due, due date and credit left.'], ['Subscriptions and EMIs', 'Found from your payments.']] },
+  { name: 'Sharing costs', items: [['Groups', 'Trips, flats and dinners, with repeating bills.'], ['Trip pool', 'One pot, and who holds what.'], ['Settle up', 'Record a payback, or ask for one with your UPI ID.'], ['Export', 'Share the whole trip as a picture or a spreadsheet.']] },
+  { name: 'Making it yours', items: [['Home', '15 sections to reorder or hide, or a Simple mode.'], ['Dark mode', 'And ten header colours.'], ['App lock', 'Fingerprint, face or PIN.'], ['Encrypted backup', 'Only your 12-word code opens it.'], ['Widgets', 'Add a payment from your home screen, or shake the phone.']] },
+];
+---
+<section class="wrap">
+  <h2>Everything in the&nbsp;app</h2>
+  {groups.map((g) => (
+    <div class="group"><h3>{g.name}</h3><dl>{g.items.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+  ))}
+</section>
+<style>
+  section { padding-top: var(--gap); }
+  h2 { margin-bottom: clamp(32px, 4vw, 60px); }
+  .group { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 20px 48px; padding: 32px 0 38px; border-top: 1px solid #c8cedb; }
+  h3 { font-size: 1.5rem; letter-spacing: -0.025em; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px 36px; }
+  dt { font-weight: 700; } dd { color: var(--soft); }
+  @media (max-width: 800px) { .group { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; gap: 16px; } }
+</style>

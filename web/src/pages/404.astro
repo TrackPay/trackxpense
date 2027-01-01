@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found: TrackXpense" description="This page does not exist." path="/404.html" noindex>
+  <section><div class="wrap">
+    <h1>This page isn’t filed anywhere.</h1>
+    <p>The address may have changed, or it was typed wrongly.</p>
+    <a class="btn on-dark" href="/">Go to the home page</a>
+  </div></section>
+</Base>
+<style>
+  section { min-height: 78svh; display: grid; align-items: center; background: var(--midnight); color: #fff; padding: 140px 0 80px; }
+  h1 { font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.04em; max-width: 11em; }
+  p { margin: 20px 0 32px; color: #dbe5ff; }
+</style>
