@@ -23,4 +23,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [guard],
   devToolbar: { enabled: false },
+  // three.js is one 580 kB file (about 145 kB sent). It is already split out and loads after the words are on screen.
+  vite: { build: { chunkSizeWarningLimit: 650 } },
 });
