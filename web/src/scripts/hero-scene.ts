@@ -269,7 +269,8 @@ export async function createHeroScene(canvas: HTMLCanvasElement, options: { redu
   scene.add(shadow, slab);
 
   // ---- sizing
-  let ratio = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75), halfW = 1, halfH = 1, wide = true;
+  let ratio = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75), halfW = 1, halfH = 1, wide = true, tallScale = 1, tallStart = 0, tallRest = 0;
+  const words = [...(canvas.parentElement?.querySelectorAll<HTMLElement>('.say') ?? [])];
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -279,6 +280,16 @@ export async function createHeroScene(canvas: HTMLCanvasElement, options: { redu
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     halfH = CAMERA_Z * TAN; halfW = halfH * camera.aspect; wide = camera.aspect > 0.95;
+    if (!wide) {
+      // On a tall screen the phone stays below the words of each step, however short the screen is.
+      tallScale = Math.min(1, (halfW * 1.34) / bodyW, (halfH * 1.42) / bodyH);
+      const under = (says: HTMLElement[]) => {
+        const end = Math.max(0, ...says.map((s) => s.offsetTop + s.offsetHeight + 8));
+        return halfH * (1 - (2 * end) / h) - (bodyH * tallScale) / 2;
+      };
+      tallStart = Math.min(-halfH * 0.47, under(words.slice(0, 1)));
+      tallRest = Math.min(-halfH * 0.36, under(words.slice(1)));
+    }
   }
   // Drop the sharpness when frames stay slow. It never climbs back, so it cannot flicker.
   let slow = 0, seen = 0;
@@ -318,10 +329,9 @@ export async function createHeroScene(canvas: HTMLCanvasElement, options: { redu
       phone.rotation.set(0.05 - face01 * 0.05 + my * 0.05, lerp(-0.5, -0.14, face01) - aside * 0.35 + sway + mx * 0.1, lerp(0.075, 0, face01));
       phone.scale.setScalar(1.06);
     } else {
-      const fit = Math.min(1, (halfW * 1.34) / bodyW);
-      phone.position.set(aside * halfW * 0.3, -halfH * lerp(0.47, 0.36, smooth(p, 0.1, 0.3)) - aside * 0.2, -aside * 3.4);
+      phone.position.set(aside * halfW * 0.3, lerp(tallStart, tallRest, smooth(p, 0.1, 0.3)) - aside * 0.2, -aside * 3.4);
       phone.rotation.set(0.04, lerp(-0.36, -0.06, face01) - aside * 0.35 + sway, lerp(0.06, 0, face01));
-      phone.scale.setScalar(Math.min(fit, (halfH * 1.42) / bodyH));
+      phone.scale.setScalar(tallScale);
     }
     phone.updateMatrixWorld();
     screenU.uMix.value = smooth(p, 0.5, 0.64);

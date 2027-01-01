@@ -11,7 +11,7 @@ import { cta, site } from '../lib/site';
     <div class="words">
       <div class="say first" data-in="-1,-0.9,0.07,0.14">
         <h1>Your money,<br />on&nbsp;autopilot.</h1>
-        <p>TrackXpense records your payments for you, shows where your money goes, and splits costs with friends.</p>
+        <p>TrackXpense is an expense tracker that records your payments for you, shows where your money goes, and splits costs with friends.</p>
         <div class="acts">
           <a class="btn on-dark" href={cta.href}>{cta.label}</a>
           <span>{site.playStoreUrl ? 'For Android' : 'Coming soon to Android'}</span>
@@ -57,7 +57,9 @@ import { cta, site } from '../lib/site';
     p { font-size: clamp(1rem, 2.4vw, 1.375rem); margin-top: 1em; }
     .acts { margin-top: 16px; }
     .acts .btn { display: none; } /* the same button is in the header, in reach */
+    .still img { object-position: 50% 0; }
   }
+  @media (max-aspect-ratio: 95/100) and (max-height: 720px) { .still img { object-position: 50% 32px; } } /* keeps the phone below the words */
   /* phones held sideways */
   @media (max-height: 500px) and (min-aspect-ratio: 95/100) {
     .say { margin-top: 22px; }

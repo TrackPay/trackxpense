@@ -37,6 +37,13 @@ curl -s https://trackxpense.co.in/privacy.html | grep -i "Privacy Policy"
 curl -s https://trackxpense.co.in/delete-account.html | grep -i "Delete your account"
 ```
 
+## Search engines
+
+- The sitemap is built from the page list in `src/lib/site.ts` and served at https://trackxpense.co.in/sitemap.xml. `public/robots.txt` points to it.
+- When the words on a page change, change its `updated` date in that list. Leave it alone otherwise.
+- A new public page must be added to that list to be in the sitemap.
+- Once the app is on Google Play with real ratings, app markup (`MobileApplication`, with price and rating) can be added in `src/pages/index.astro`. Google reports it as an error without both.
+
 ## Where things are
 
 | Path | What |

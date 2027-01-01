@@ -10,9 +10,23 @@ import Yours from '../components/Yours.astro';
 import Everything from '../components/Everything.astro';
 import Privacy from '../components/Privacy.astro';
 import Questions from '../components/Questions.astro';
+import { site } from '../lib/site';
+
+const description = `TrackXpense is an expense tracker for India${site.playStoreUrl ? ', on Android' : ', coming to Android'}. It files UPI and card payments from your bank SMS, shows where money goes and splits bills.`;
+// Tells Google the site's name, logo and owner. App markup is left out on purpose: Google marks it
+// as an error without a price and real ratings, so add it once the app is on Google Play and has both.
+const home = new URL('/', Astro.site).href;
+const about = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${home}#website`, name: 'TrackXpense', alternateName: ['Track Xpense', 'trackxpense.co.in'], url: home, description, inLanguage: 'en-IN', publisher: { '@id': `${home}#organization` } },
+    { '@type': 'Organization', '@id': `${home}#organization`, name: 'TrackPay', url: home, logo: new URL('/apple-touch-icon.png', home).href, email: site.supportEmail, brand: { '@type': 'Brand', name: 'TrackXpense' } },
+  ],
+};
 ---
-<Base title="TrackXpense: your money, on autopilot" description="TrackXpense is an expense tracker for Android. It files your payments from your bank texts, shows where your money goes, and splits costs with friends." path="/" overHero>
+<Base title="TrackXpense: expense tracker app for Android in India" description={description} path="/" overHero>
   <script is:inline slot="head">document.documentElement.classList.add('js')</script>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(about)} />
   <Hero /><Figures /><Insights /><Order /><Pool /><Artha /><Yours /><Everything /><Privacy /><Questions />
 </Base>
 <script>import '../scripts/home';</script>
