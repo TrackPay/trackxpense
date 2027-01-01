@@ -14,8 +14,9 @@ const blanks: [RegExp, string][] = [
 ];
 
 export function legal(name: string) {
-  let source = files[`../content/legal/${name}.md`];
-  if (!source) throw new Error(`No legal text called ${name}`);
+  const file = files[`../content/legal/${name}.md`];
+  if (!file) throw new Error(`No legal text called ${name}`);
+  let source = file.replace(/\r\n/g, '\n');     // a Windows checkout may have changed the line endings
   let draft = false;
   for (const [blank, value] of blanks) {
     source = source.replace(blank, (text) => {
